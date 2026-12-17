@@ -1,11 +1,15 @@
 ---
 title: "Visão Geral da Camada de Enlace: Teoria e Prática (Parte 1)"
-slug: "overview-of-the-data-link-layer-theory-and-practice-part-1" 
+slug: overview-of-the-data-link-layer-theory-and-practice-part-1
 date: 2025-09-27
-translationKey: "overview-of-the-data-link-layer-theory-and-practice-part-1"
-categories: ["networking", "data-link layer"]
+translationKey: overview-of-the-data-link-layer-theory-and-practice-part-1
+categories:
+  - networking
+  - data-link layer
 math: true
 draft: false
+created: 2026-06-15T19:14
+updated: 2026-12-17T15:55
 ---
 
 ## Introdução e Base Teórica
@@ -86,7 +90,7 @@ Campos do Cabeçalho Ethernet e Trailer (IEEE 802.3)
 | Origem                      | 6       | Identifica o MAC Address de origem da mensagem                                                                                                                                                         |
 | Tipo                        | 2       | Identifica o tipo de protocolo que está dentro do quadro, os mais comuns são os protocolos IPv4 e IPv6                                                                                                 |
 | Dados e Preenchimento       | 46~1500 | Nesse campo estão os dados de camadas superiores, o L3PDU ou pacote. Caso os dados não atendam aos requerimentos mínimos de comprimento dos dados (46 bytes), a origem adiciona dados de preenchimento |
-| FCS (Frame Check Sequence)  | 4       | A NIC (Network Interface Card) de destino utiliza esse campo para saber se foram detectados erros na transmissão de dados                                                                          |
+| FCS (Frame Check Sequence)  | 4       | A NIC (Network Interface Card) de destino utiliza esse campo para saber se foram detectados erros na transmissão de dados                                                                              |
 
 ### Controle de Erros e de Fluxo
 
