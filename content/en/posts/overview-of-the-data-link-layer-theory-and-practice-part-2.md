@@ -1,7 +1,7 @@
 ---
 title: "Overview of the Data Link Layer: Theory and Practice (Part 2)"
 slug: overview-of-the-data-link-layer-theory-and-practice-part-2
-date: 2026-05-23
+date: 2026-12-23
 translationKey: overview-of-the-data-link-layer-theory-and-practice-part-2
 categories:
   - networking
@@ -9,7 +9,7 @@ categories:
 math: true
 draft: false
 created: 2026-06-15T19:14
-updated: 2026-12-23T17:03
+updated: 2026-12-23T17:05
 ---
 
 ## Introduction
