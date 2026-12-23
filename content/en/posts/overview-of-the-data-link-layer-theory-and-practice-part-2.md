@@ -9,14 +9,14 @@ categories:
 math: true
 draft: false
 created: 2026-06-15T19:14
-updated: 2026-12-23T16:57
+updated: 2026-12-23T17:03
 ---
 
 ## Introduction
 
 Hey everyone, hope you're doing great! Now that we've established the theoretical foundation in Part 1, let's roll up our sleeves and see the data-link layer operating in practice. The goal is straightforward: a comprehensive, hands-on exploration covering the core concepts of Ethernet, local area networks (LANs), and the Spanning Tree Protocol (STP). Feel free to read through and replicate [the lab](https://drive.google.com/drive/folders/1mSCcXhmCFPe4dMYfX-qHcUnkvWeXbJGV?usp=sharing). I personally used PNETLab, but the lab topology is fully compatible with EVE-NG.
 
-![Lab topology](../../../static/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/00-topology.png)
+![Lab topology](/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/00-topology.png)
 
 ## Before We Begin, We Need to Talk About the Switch
 
@@ -47,7 +47,7 @@ In this analogy, the classroom represents the local network (LAN), while the tea
 2. The message reaches every student in the classroom. All students process the name, realize it is not theirs, and silently ignore it... except one (**frames are discarded by devices whose IP does not match the target IP in the ARP Request**).
 3. Pedro raises his hand and answers: "I'm here, at desk 4!" (**ARP Reply** is  sent as a targeted unicast back to the teacher). The teacher now knows who Pedro is and where to find him.
 
-![ARP protocol operation](../../../static/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/01-arp-protocol.png)
+![ARP protocol operation](/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/01-arp-protocol.png)
 
 #### Gratuitous ARP
 
@@ -59,13 +59,13 @@ Let's recall the multi-tier lab topology introduced earlier. Suppose PC1 needs t
 
 To observe how frames are processed and forwarded, let's execute a standard ping test. Notice that the ARP protocol is triggered first to discover PC2's physical hardware address. The initial frame arrives at port `e1/3` of `SWT-ACC1` with the following structure:
 
-![PC1 preparing frame to send to PC2](../../../static/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/02-pc1-wants-to-send-a-msg-to-pc2.png)
+![PC1 preparing frame to send to PC2](/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/02-pc1-wants-to-send-a-msg-to-pc2.png)
 
 Once the ARP Request traverses the LAN and finds its target, an ARP Reply returns with the physical MAC address to the originating host. Straightforward in theory, but in a redundant switched network, things can quickly turn chaotic without loop prevention:
 
-![ARP Request broadcast frame](../../../static/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/03-arp-request.png)
+![ARP Request broadcast frame](/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/03-arp-request.png)
 
-![ARP Reply unicast frame](../../../static/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/04-arp-reply.png)
+![ARP Reply unicast frame](/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/04-arp-reply.png)
 
 Let's dissect how ARP traffic behaves across a redundant LAN. I deliberately chose a multi-tier topology with redundant paths between Access, Distribution, and Core switches to illustrate the real-world operational challenges. When PC1 sends out the ARP Request, it encapsulates the payload into an Ethernet frame targeting the broadcast MAC address (`FF:FF:FF:FF:FF:FF`).
 
@@ -79,7 +79,7 @@ Because there is no hop counter to expire, these broadcast and unknown unicast f
 
 Within milliseconds, this causes severe **MAC address table thrashing** (where switches constantly overwrite the port mapping of learned MACs), saturates CPU utilization, overwhelms link bandwidth, and ultimately causes switches to stop forwarding valid traffic and freeze entirely.
 
-![Infinite broadcast loop and the need for STP](../../../static/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/05-arp-stp-need.gif)
+![Infinite broadcast loop and the need for STP](/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/05-arp-stp-need.gif)
 
 How do we prevent this catastrophe while preserving redundant physical links for high availability?
 
@@ -99,47 +99,47 @@ show spanning-tree
 
 First, let's examine the port roles and states on `SWT-CORE1`:
 
-![Show spanning-tree output on SWT-CORE1 - Part 1](../../../static/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/06-show-stp-1.png)
+![Show spanning-tree output on SWT-CORE1 - Part 1](/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/06-show-stp-1.png)
 
-![Show spanning-tree output on SWT-CORE1 - Part 2](../../../static/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/07-show-stp-1.png)
+![Show spanning-tree output on SWT-CORE1 - Part 2](/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/07-show-stp-1.png)
 
 Next, let's inspect `SWT-CORE2`:
 
-![Show spanning-tree output on SWT-CORE2 - Part 1](../../../static/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/06-show-stp-2.png)
+![Show spanning-tree output on SWT-CORE2 - Part 1](/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/06-show-stp-2.png)
 
-![Show spanning-tree output on SWT-CORE2 - Part 2](../../../static/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/07-show-stp-2.png)
+![Show spanning-tree output on SWT-CORE2 - Part 2](/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/07-show-stp-2.png)
 
 `SWT-DIST1`:
 
-![Show spanning-tree output on SWT-DIST1 - Part 1](../../../static/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/06-show-stp-3.png)
+![Show spanning-tree output on SWT-DIST1 - Part 1](/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/06-show-stp-3.png)
 
-![Show spanning-tree output on SWT-DIST1 - Part 2](../../../static/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/07-show-stp-3.png)
+![Show spanning-tree output on SWT-DIST1 - Part 2](/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/07-show-stp-3.png)
 
 `SWT-DIST2`:
 
-![Show spanning-tree output on SWT-DIST2 - Part 1](../../../static/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/06-show-stp-4.png)
+![Show spanning-tree output on SWT-DIST2 - Part 1](/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/06-show-stp-4.png)
 
-![Show spanning-tree output on SWT-DIST2 - Part 2](../../../static/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/07-show-stp-4.png)
+![Show spanning-tree output on SWT-DIST2 - Part 2](/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/07-show-stp-4.png)
 
 `SWT-ACC1`:
 
-![Show spanning-tree output on SWT-ACC1 - Part 1](../../../static/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/06-show-stp-5.png)
+![Show spanning-tree output on SWT-ACC1 - Part 1](/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/06-show-stp-5.png)
 
-![Show spanning-tree output on SWT-ACC1 - Part 2](../../../static/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/07-show-stp-5.png)
+![Show spanning-tree output on SWT-ACC1 - Part 2](/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/07-show-stp-5.png)
 
 Finally, let's check `SWT-ACC2`:
 
-![Show spanning-tree output on SWT-ACC2 - Part 1](../../../static/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/06-show-stp-6.png)
+![Show spanning-tree output on SWT-ACC2 - Part 1](/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/06-show-stp-6.png)
 
-![Show spanning-tree output on SWT-ACC2 - Part 2](../../../static/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/07-show-stp-6.png)
+![Show spanning-tree output on SWT-ACC2 - Part 2](/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/07-show-stp-6.png)
 
 Here is the state of the active forwarding network once STP converged:
 
-![Loop-free topology state with default Root Bridge](../../../static/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/08-loop-free-topology-1.png)
+![Loop-free topology state with default Root Bridge](/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/08-loop-free-topology-1.png)
 
 Let's stop and reflect on this topology. In enterprise architecture, Core switches possess the highest switching capacity and backplane throughput. Yet in our default deployment, `SWT-DIST1` was elected as the Root Bridge! But what exactly is a Root Bridge, and why did this happen?
 
-![Spanning Tree priority tuning on Core switches - Part 1](../../../static/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/09-stp-tunning-1.png)
+![Spanning Tree priority tuning on Core switches - Part 1](/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/09-stp-tunning-1.png)
 
 Let's tune our switches to enforce optimal root placement:
 
@@ -167,9 +167,9 @@ write
 show spanning-tree
 ```
 
-![Show spanning-tree verification after tuning - Part 2](../../../static/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/09-stp-tunning-2.png)
+![Show spanning-tree verification after tuning - Part 2](/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/09-stp-tunning-2.png)
 
-![Final optimized loop-free topology with Root on Core](../../../static/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/10-loop-free-topology-2.png)
+![Final optimized loop-free topology with Root on Core](/assets/images/networking/overview-of-the-data-link-layer-theory-and-practice/10-loop-free-topology-2.png)
 
 Notice the dramatic change in the resulting topology! Prior to our manual tuning, `SWT-DIST1` became the Root Bridge by pure statistical accident: it simply happened to possess the lowest base MAC address among all switches, as all devices were operating with the default priority of `32768`. This created an asymmetric, suboptimal traffic flow, forcing backbone traffic to route downward through the distribution layer unnecessarily.
 
